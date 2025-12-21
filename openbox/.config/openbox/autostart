@@ -1,0 +1,86 @@
+#
+# These things are run when an Openbox X Session is started.
+# You may place a similar script in $HOME/.config/openbox/autostart
+# to run user-specific things.
+#
+
+# If you want to use GNOME config tools...
+#
+#if test -x /usr/lib/openbox/gnome-settings-daemon >/dev/null; then
+#  /usr/lib/openbox/gnome-settings-daemon &
+#elif which gnome-settings-daemon >/dev/null 2>&1; then
+#  gnome-settings-daemon &
+#fi
+
+# If you want to use XFCE config tools...
+#
+#xfce-mcs-manager &
+
+# Screen settings
+xrandr --output HDMI1 --primary --mode 1920x1080 --rate 60.00 --pos 0x0 --rotate normal &
+#autorandr --load single &
+
+# Wallpaper
+#bash ~/.fehbg &
+#feh --bg-fill '~/Pictures/purplelake.png' &
+nitrogen --restore &
+
+# Speed up mouse auto-repeat
+xset r rate 250 75 &
+
+# No screensaver
+xset s off &
+
+# Disable energy-saving features
+xset -dpms &
+
+# Prevent screen from going blank
+xset s noblank &
+
+# No beep
+xset b off &
+
+# Load Xresources file
+xrdb -load ~/.Xresources &
+
+# Notifications
+exec dunst &
+
+# Clipboard
+copyq &
+
+# Power management
+xfce4-power-manager &
+
+# Music Player Daemon
+#mpd ~/.config/mpd/mpd.conf &
+[ ! -s ~/.config/mpd/pid ] && mpd &
+#[ -n "$(pidof mpd)" ] || mpd &
+
+# Polkit
+/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 &
+
+# Volume control
+volumeicon &
+
+# Tint2 Panel
+exec tint2 -c ~/.config/tint2/krom-oes.tint2rc &
+
+# Polybar Liri Panel
+#bash ~/.config/polybar/panels/launch.sh --liri &
+
+# See all open applications
+skippy-xd --start-daemon &
+
+# Plank Panel
+#exec plank &
+#exec plank -n dock2 &
+
+# Polybar Panel
+#bash ~/.config/polybar/Purple/launch.sh &
+
+# Conky
+#bash ~/.config/conky/Purple/start.sh &
+
+# Compositor
+exec picom -b &
