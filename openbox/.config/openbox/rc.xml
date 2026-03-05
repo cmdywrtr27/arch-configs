@@ -440,6 +440,11 @@
         <command>pcmanfm</command>
       </action>
     </keybind>
+    <keybind key="W-S-K">
+      <action name="Execute">
+        <command>xkill</command>
+      </action>
+    </keybind>
     <keybind key="W-g">
       <action name="Execute">
         <command>~/.local/bin/drawterm</command>
@@ -452,7 +457,7 @@
     </keybind>
     <keybind key="W-S-Return">
       <action name="Execute">
-          <command>/usr/local/bin/urxvt</command>
+          <command>/usr/bin/urxvt</command>
       </action>
     </keybind>
     <keybind key="W-Return">

@@ -83,4 +83,4 @@ skippy-xd --start-daemon &
 #bash ~/.config/conky/Purple/start.sh &
 
 # Compositor
-exec picom -b &
+picom &

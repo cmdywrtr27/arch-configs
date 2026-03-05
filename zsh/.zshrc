@@ -28,7 +28,7 @@ autoload -Uz compinit && compinit -C -d $XDG_CACHE_HOME/.zcompdump
 autoload -U +X bashcompinit && bashcompinit
 autoload -U promptinit && promptinit
 autoload -Uz colors && colors
-autoload -Uz add-zsh-hook
+#autoload -Uz add-zsh-hook
 autoload -Uz vcs_info
 zmodload zsh/zselect
 zmodload zsh/complist
@@ -44,21 +44,21 @@ bindkey '^[[A' history-substring-search-up
 bindkey '^[[B' history-substring-search-down
 bindkey -M menuselect '^o' accept-and-infer-next-history
 
-WORDCHARS=${WORDCHARS//\/}
-PROMPT_EOL_MARK=''
+#WORDCHARS=${WORDCHARS//\/}
+#PROMPT_EOL_MARK=''
 
 precmd() {vcs_info}
 preexec() {}
 
-fpath+=($HOME/.config/zsh/themes/pure)
-fpath+=($HOME/.config/eza/completions/zsh)
+#fpath+=($HOME/.config/zsh/themes/pure)
+#fpath+=($HOME/.config/eza/completions/zsh)
 
-eval "$(dircolors -b)"
+#eval "$(dircolors -b)"
 
 source $ZDOTDIR/aliases.zsh
 source $ZDOTDIR/functions.zsh
 source $ZDOTDIR/git.zsh
-source $ZDOTDIR/plugins/zsh-completions/zsh-completions.plugin.zsh
+#source $ZDOTDIR/plugins/zsh-completions/zsh-completions.plugin.zsh
 source $ZDOTDIR/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
 source $ZDOTDIR/plugins/zsh-history-substring-search/zsh-history-substring-search.zsh
 source $ZDOTDIR/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
